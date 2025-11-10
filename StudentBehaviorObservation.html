@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=McLaren&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'McLaren', cursive;
+            background: transparent;
+            padding: 5px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 98vw;
+            margin: 0 auto;
+            background: black;
+            border-radius: 15px;
+            border: 3px solid black;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* Fixed Header */
+        .header {
+            background: black;
+            color: white;
+            padding: 10px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 102;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .header-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .header-fields {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .form-group input[type="date"],
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid black;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'McLaren', cursive;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s;
+        }
+        
+        .form-group input[type="date"]:focus,
+        .form-group input[type="text"]:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: white;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+        }
+        
+        /* Content Area */
+        .content {
+            padding: 10px;
+            background: black;
+            border-radius: 0 0 15px 15px;
+        }
+        
+        /* Top Row Container */
+        .top-containers-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Second Row Container - Green and Brown */
+        .second-containers-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Two Column Container Layout */
+        .top-containers-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Button Container - Dark Rich Blue */
+        .button-container {
+            background: #0000A5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 0;
+            border: 2px solid black;
+        }
+        
+        .button-section {
+            margin-bottom: 12px;
+        }
+        
+        .button-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-label {
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left;
+        }
+        
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 0;
+            justify-content: center;
+        }
+        
+        .tally-button {
+            flex: 1;
+            min-width: 140px;
+            padding: 6px 12px;
+            border: 2px solid black;
+            background: white;
+            color: black;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'McLaren', cursive;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .tally-button:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .tally-button:active {
+            transform: translateY(0);
+        }
+        
+        .tally-count {
+            background: black;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            min-width: 30px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .tally-button:hover .tally-count {
+            background: white;
+            color: #4CAF50;
+        }
+        
+        /* Checkbox Container - Dark Rich Green */
+        .checkbox-container {
+            background: #008000;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 0;
+            border: 2px solid black;
+        }
+        
+        .checkbox-container .section-label {
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+            background: white;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 2px solid black;
+            transition: all 0.3s;
+        }
+        
+        .checkbox-group:hover {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+        }
+        
+        .checkbox-group:last-of-type {
+            margin-bottom: 0;
+        }
+        
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            color: black;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Other Details Fields - Dark Rich Purple */
+        .other-details-section {
+            background: #6b21a8;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 0;
+            border: 2px solid black;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .other-details-section .section-label {
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        /* Purple Top Section - Ratio Buttons and Display */
+        .purple-top-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        
+        .ratio-buttons {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .ratio-button {
+            flex: 1;
+            padding: 6px 12px;
+            border: 2px solid black;
+            background: white;
+            color: black;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'McLaren', cursive;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .ratio-button:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .ratio-button:active {
+            transform: translateY(0);
+        }
+        
+        .ratio-button:hover .tally-count {
+            background: white;
+            color: #4CAF50;
+        }
+        
+        .ratio-display {
+            background: white;
+            color: black;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'McLaren', cursive;
+            border: 2px solid black;
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .purple-top-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        
+        .ratio-buttons {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .ratio-button {
+            flex: 1;
+            padding: 6px 12px;
+            border: 2px solid black;
+            background: white;
+            color: black;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'McLaren', cursive;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .ratio-button:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .ratio-button:active {
+            transform: translateY(0);
+        }
+        
+        .ratio-button:hover .tally-count {
+            background: white;
+            color: #4CAF50;
+        }
+        
+        .ratio-display {
+            background: white;
+            border: 2px solid black;
+            border-radius: 8px;
+            padding: 6px 16px;
+            font-weight: 700;
+            font-size: 16px;
+            color: black;
+            min-width: 80px;
+            text-align: center;
+            font-family: 'McLaren', cursive;
+        }
+        
+        .other-details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            flex: 1;
+            align-content: start;
+        }
+        
+        .other-detail-group {
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .other-detail-group .other-detail-textarea {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid black;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'McLaren', cursive;
+            transition: all 0.3s;
+            flex: 1;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .other-detail-group .other-detail-textarea:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+        }
+        
+        .other-detail-group label {
+            display: block;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .other-detail-group input[type="text"]:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+        }
+        
+        /* Notes Section - Rich Brown */
+        .notes-section {
+            background: #622F22;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 0;
+            border: 2px solid black;
+        }
+        
+        .notes-section label {
+            display: block;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        
+        /* Universals Section */
+        .universals-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .universals-container {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid black;
+        }
+        
+        /* AU Universals - Yellow */
+        .universals-container:first-child {
+            background: #FFD801;
+        }
+        
+        /* SEB Universals - Pink */
+        .universals-container:last-child {
+            background: #F6358A;
+        }
+        
+        .universals-header {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 2px solid black;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .universals-header:hover {
+            background: #f0f0f0;
+        }
+        
+        .universals-header .arrow {
+            transition: transform 0.3s;
+            font-size: 18px;
+        }
+        
+        .universals-header.collapsed .arrow {
+            transform: rotate(-90deg);
+        }
+        
+        .universals-content {
+            max-height: 600px;
+            overflow-y: auto;
+            transition: max-height 0.3s ease-out;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .universals-content.collapsed {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0;
+        }
+        
+        .universals-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        
+        .universals-table th,
+        .universals-table td {
+            border: 1px solid black;
+            padding: 4px 6px;
+            text-align: left;
+        }
+        
+        .universals-table th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        
+        .universals-table td:not(:first-child) {
+            text-align: center;
+            width: 50px;
+        }
+        
+        .universals-table input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+        }
+        
+        .domain-header-universals {
+            background-color: #e8f5e9;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 6px !important;
+        }
+        
+        .universals-notes {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid black;
+            border-radius: 4px;
+            font-family: 'McLaren', cursive;
+            font-size: 11px;
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .universals-submit {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 20px;
+            border: 2px solid black;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'McLaren', cursive;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .universals-submit:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .universals-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .universals-status {
+            text-align: center;
+            margin-top: 8px;
+            padding: 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .universals-status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid black;
+            display: block;
+        }
+        
+        .universals-status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid black;
+            display: block;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'McLaren', cursive;
+            resize: vertical;
+            min-height: 180px;
+            transition: all 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+        }
+        
+        /* Submit Buttons */
+        .button-group {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: 2px solid black;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: 'McLaren', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-pdf {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-pdf:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Status Message */
+        .status-message {
+            text-align: center;
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            font-size: 13px;
+        }
+        
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+        
+        .status-message.loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header-fields {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-containers-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .second-containers-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .universals-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .other-details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tally-button {
+                min-width: 100px;
+                font-size: 12px;
+                padding: 12px 16px;
+            }
+            
+            .button-row {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Fixed Header -->
+        <div class="header">
+            <div class="header-title">Student Behavior Observation</div>
+            
+            <div class="header-fields">
+                <div class="form-group">
+                    <label for="observationDate">Observation Date:</label>
+                    <input type="date" id="observationDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentName">Student Name:</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="duration">Observation Duration:</label>
+                    <select id="duration" required>
+                        <option value="">Select Duration</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">60 minutes</option>
+                        <option value="75">75 minutes</option>
+                        <option value="90">90 minutes</option>
+                        <option value="105">105 minutes</option>
+                        <option value="120">120 minutes</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <form id="observationForm">
+                <!-- Top Row: Blue and Purple Containers -->
+                <div class="top-containers-row">
+                    <!-- Behavior Tallies -->
+                    <div class="button-container">
+                        <div class="button-section">
+                            <div class="section-label">Behavior Types</div>
+                            <div class="button-row">
+                                <button type="button" class="tally-button" data-category="behavior" data-type="Non-Compliance">
+                                    <span>Non-Compliance</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="behavior" data-type="Verbal Aggression">
+                                    <span>Verbal Aggression</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="behavior" data-type="Physical Aggression">
+                                    <span>Physical Aggression</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="behavior" data-type="Property Destruction">
+                                    <span>Property Destruction</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="behavior" data-type="Elopement">
+                                    <span>Elopement</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="behavior" data-type="Other Behavior">
+                                    <span>Other</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="button-section">
+                            <div class="section-label">Function of Behavior</div>
+                            <div class="button-row">
+                                <button type="button" class="tally-button" data-category="function" data-type="Escape Task">
+                                    <span>Escape Task</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="function" data-type="Escape Attention">
+                                    <span>Escape Attention</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="function" data-type="Access Attention">
+                                    <span>Access Attention</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="function" data-type="Access Tangible">
+                                    <span>Access Tangible</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="function" data-type="Other Function">
+                                    <span>Other</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="button-section">
+                            <div class="section-label">Staff Response</div>
+                            <div class="button-row">
+                                <button type="button" class="tally-button" data-category="response" data-type="Directive">
+                                    <span>Directive</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="response" data-type="Redirection">
+                                    <span>Redirection</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="response" data-type="Strategy Prompt">
+                                    <span>Strategy Prompt</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="response" data-type="Ignored">
+                                    <span>Ignored</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                                <button type="button" class="tally-button" data-category="response" data-type="Other Response">
+                                    <span>Other</span>
+                                    <span class="tally-count">0</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Details with Positive/Corrective Ratio -->
+                    <div class="other-details-section">
+                        <div class="section-label">Additional Details for "Other" Categories</div>
+                        
+                        <!-- Positive/Corrective Ratio Section -->
+                        <div class="purple-top-section">
+                            <div class="ratio-buttons">
+                                <button type="button" class="ratio-button" id="positiveRatioBtn">
+                                    <span>Positive</span>
+                                    <span class="tally-count" id="positiveRatioCount">0</span>
+                                </button>
+                                <button type="button" class="ratio-button" id="correctiveRatioBtn">
+                                    <span>Corrective</span>
+                                    <span class="tally-count" id="correctiveRatioCount">0</span>
+                                </button>
+                            </div>
+                            <div class="ratio-display" id="ratioDisplay">0:0</div>
+                        </div>
+                        
+                        <div class="other-details-grid">
+                            <div class="other-detail-group">
+                                <label for="otherBehaviorDetails">Other Behavior Details:</label>
+                                <textarea id="otherBehaviorDetails" class="other-detail-textarea" placeholder="Describe other behavior types observed..."></textarea>
+                            </div>
+                            <div class="other-detail-group">
+                                <label for="otherFunctionDetails">Other Function Details:</label>
+                                <textarea id="otherFunctionDetails" class="other-detail-textarea" placeholder="Describe other behavioral functions..."></textarea>
+                            </div>
+                            <div class="other-detail-group">
+                                <label for="otherResponseDetails">Other Response Details:</label>
+                                <textarea id="otherResponseDetails" class="other-detail-textarea" placeholder="Describe other staff responses..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Second Row: Green and Brown Containers -->
+                <div class="second-containers-row">
+                    <!-- Fidelity Checks -->
+                    <div class="checkbox-container">
+                        <div class="section-label">Fidelity Checks</div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="iepAccommodations" name="iepAccommodations">
+                            <label for="iepAccommodations">IEP Accommodations Implemented with Fidelity</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="bipFidelity" name="bipFidelity">
+                            <label for="bipFidelity">Behavior Intervention Plan Implemented with Fidelity</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="universalSupports" name="universalSupports">
+                            <label for="universalSupports">Universal Classroom Supports Implemented with Fidelity</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Notes -->
+                    <div class="notes-section">
+                        <label for="notes">Observation Notes:</label>
+                        <textarea id="notes" placeholder="Enter detailed notes about the observation..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Universals Forms Row -->
+                <div class="universals-row">
+                    <!-- AU Universals -->
+                    <div class="universals-container">
+                        <div class="universals-header" id="auHeader">
+                            <span>AU Universals</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="universals-content collapsed" id="auContent">
+                            <div style="margin-bottom: 10px;">
+                                <label for="auTeacher" style="display: block; margin-bottom: 4px; font-size: 12px; font-weight: bold;">Teacher:</label>
+                                <select id="auTeacher" style="width: 100%; padding: 6px; border: 2px solid black; border-radius: 4px; font-size: 12px; font-family: 'McLaren', cursive;">
+                                    <option value="">Select Teacher...</option>
+                                    <option value="Abigail Schueler">Abigail Schueler</option>
+                                    <option value="Alexus Blount">Alexus Blount</option>
+                                    <option value="Amanda Smith">Amanda Smith</option>
+                                    <option value="Amora Peay">Amora Peay</option>
+                                    <option value="Anitra Mathis">Anitra Mathis</option>
+                                    <option value="Anthony Klos">Anthony Klos</option>
+                                    <option value="Ashleigh Walker">Ashleigh Walker</option>
+                                    <option value="Ashlyn Mueller">Ashlyn Mueller</option>
+                                    <option value="Becky Hosack">Becky Hosack</option>
+                                    <option value="Cheryl Jackson">Cheryl Jackson</option>
+                                    <option value="Cieria Nunley">Cieria Nunley</option>
+                                    <option value="Daniel Aubuchon">Daniel Aubuchon</option>
+                                    <option value="Danielle Castelli">Danielle Castelli</option>
+                                    <option value="Deborah Dethardt">Deborah Dethardt</option>
+                                    <option value="Diana Gomez">Diana Gomez</option>
+                                    <option value="Donna Campbell">Donna Campbell</option>
+                                    <option value="Dorrianne Forte">Dorrianne Forte</option>
+                                    <option value="Earnest Howard">Earnest Howard</option>
+                                    <option value="Elizabeth Lathangue">Elizabeth Lathangue</option>
+                                    <option value="Emily Seithel">Emily Seithel</option>
+                                    <option value="Erin Spoon">Erin Spoon</option>
+                                    <option value="Gwendolyn Mcfoulon">Gwendolyn Mcfoulon</option>
+                                    <option value="Hannah Eickmeyer">Hannah Eickmeyer</option>
+                                    <option value="Heather Cunningham">Heather Cunningham</option>
+                                    <option value="Hope Curtis">Hope Curtis</option>
+                                    <option value="Jalana Maltimore">Jalana Maltimore</option>
+                                    <option value="Jamie Geeding">Jamie Geeding</option>
+                                    <option value="Jamie Thomas">Jamie Thomas</option>
+                                    <option value="Janel Rhoda">Janel Rhoda</option>
+                                    <option value="Jenn Nugent">Jenn Nugent</option>
+                                    <option value="Jennifer Young">Jennifer Young</option>
+                                    <option value="Jessica Trankle">Jessica Trankle</option>
+                                    <option value="Kara Simmons">Kara Simmons</option>
+                                    <option value="Karen Boyle">Karen Boyle</option>
+                                    <option value="Karen Velasquez">Karen Velasquez</option>
+                                    <option value="Kate Becker">Kate Becker</option>
+                                    <option value="Katie Ferrara">Katie Ferrara</option>
+                                    <option value="Katie Newton">Katie Newton</option>
+                                    <option value="Kelsey Mantia">Kelsey Mantia</option>
+                                    <option value="Kenya Henderson">Kenya Henderson</option>
+                                    <option value="Kristy Moore">Kristy Moore</option>
+                                    <option value="Krystal Keyes">Krystal Keyes</option>
+                                    <option value="Kylee Hopkins">Kylee Hopkins</option>
+                                    <option value="Lisa Johnson">Lisa Johnson</option>
+                                    <option value="Mallory Hurt">Mallory Hurt</option>
+                                    <option value="Marlowe Hanis">Marlowe Hanis</option>
+                                    <option value="Mary Giammarco">Mary Giammarco</option>
+                                    <option value="Megan Scheidker">Megan Scheidker</option>
+                                    <option value="Melda Walker">Melda Walker</option>
+                                    <option value="Melissa Hearn">Melissa Hearn</option>
+                                    <option value="Merry Joy Tek-ing">Merry Joy Tek-ing</option>
+                                    <option value="Michael Harris">Michael Harris</option>
+                                    <option value="Molly Gibbs">Molly Gibbs</option>
+                                    <option value="Molly Muncy">Molly Muncy</option>
+                                    <option value="Neisha Manning">Neisha Manning</option>
+                                    <option value="Niesha Frost">Niesha Frost</option>
+                                    <option value="Paige Stahlman">Paige Stahlman</option>
+                                    <option value="Raven Whalen">Raven Whalen</option>
+                                    <option value="Rebecca Efken">Rebecca Efken</option>
+                                    <option value="Regina Salmon">Regina Salmon</option>
+                                    <option value="Rosalie Morales">Rosalie Morales</option>
+                                    <option value="Samantha Riggs">Samantha Riggs</option>
+                                    <option value="Sarah Hall">Sarah Hall</option>
+                                    <option value="Sarah Mattingly">Sarah Mattingly</option>
+                                    <option value="Shannan Kimbrough">Shannan Kimbrough</option>
+                                    <option value="Shera Montipolca">Shera Montipolca</option>
+                                    <option value="Stacie Grant">Stacie Grant</option>
+                                    <option value="Stephanie Evans">Stephanie Evans</option>
+                                    <option value="Susannah Leonard">Susannah Leonard</option>
+                                    <option value="Taylor Doyle">Taylor Doyle</option>
+                                    <option value="Tina Moore">Tina Moore</option>
+                                    <option value="Tina Siemsen">Tina Siemsen</option>
+                                    <option value="Tocarra Wilson">Tocarra Wilson</option>
+                                    <option value="Trina Mitchell">Trina Mitchell</option>
+                                    <option value="Vicki Dunn">Vicki Dunn</option>
+                                    <option value="Victoria Sievers">Victoria Sievers</option>
+                                    <option value="General Educator">General Educator</option>
+                                </select>
+                            </div>
+                            <table class="universals-table">
+                                <thead>
+                                    <tr>
+                                        <th>Indicators</th>
+                                        <th>Not</th>
+                                        <th>Partial</th>
+                                        <th>In Place</th>
+                                        <th>Unknown</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Visual/concrete representation when information is abstract</td><td><input type="checkbox" name="au_ind1_not"></td><td><input type="checkbox" name="au_ind1_partial"></td><td><input type="checkbox" name="au_ind1_in"></td><td><input type="checkbox" name="au_ind1_unknown"></td></tr>
+                                    <tr><td>Student(s) can predict when key activities/events will occur</td><td><input type="checkbox" name="au_ind2_not"></td><td><input type="checkbox" name="au_ind2_partial"></td><td><input type="checkbox" name="au_ind2_in"></td><td><input type="checkbox" name="au_ind2_unknown"></td></tr>
+                                    <tr><td>Visual supports help predict events/transitions</td><td><input type="checkbox" name="au_ind3_not"></td><td><input type="checkbox" name="au_ind3_partial"></td><td><input type="checkbox" name="au_ind3_in"></td><td><input type="checkbox" name="au_ind3_unknown"></td></tr>
+                                    <tr><td>Defined areas with clear visual boundaries</td><td><input type="checkbox" name="au_ind4_not"></td><td><input type="checkbox" name="au_ind4_partial"></td><td><input type="checkbox" name="au_ind4_in"></td><td><input type="checkbox" name="au_ind4_unknown"></td></tr>
+                                    <tr><td>Barriers/dividers limit distractions</td><td><input type="checkbox" name="au_ind5_not"></td><td><input type="checkbox" name="au_ind5_partial"></td><td><input type="checkbox" name="au_ind5_in"></td><td><input type="checkbox" name="au_ind5_unknown"></td></tr>
+                                    <tr><td>Multiple communication opportunities</td><td><input type="checkbox" name="au_ind6_not"></td><td><input type="checkbox" name="au_ind6_partial"></td><td><input type="checkbox" name="au_ind6_in"></td><td><input type="checkbox" name="au_ind6_unknown"></td></tr>
+                                    <tr><td>Entry/exit routines practiced</td><td><input type="checkbox" name="au_ind7_not"></td><td><input type="checkbox" name="au_ind7_partial"></td><td><input type="checkbox" name="au_ind7_in"></td><td><input type="checkbox" name="au_ind7_unknown"></td></tr>
+                                    <tr><td>Expectations defined in positive terms</td><td><input type="checkbox" name="au_ind8_not"></td><td><input type="checkbox" name="au_ind8_partial"></td><td><input type="checkbox" name="au_ind8_in"></td><td><input type="checkbox" name="au_ind8_unknown"></td></tr>
+                                    <tr><td>Reinforcement consistently used</td><td><input type="checkbox" name="au_ind9_not"></td><td><input type="checkbox" name="au_ind9_partial"></td><td><input type="checkbox" name="au_ind9_in"></td><td><input type="checkbox" name="au_ind9_unknown"></td></tr>
+                                    <tr><td>Team roles clearly defined</td><td><input type="checkbox" name="au_ind10_not"></td><td><input type="checkbox" name="au_ind10_partial"></td><td><input type="checkbox" name="au_ind10_in"></td><td><input type="checkbox" name="au_ind10_unknown"></td></tr>
+                                    <tr><td>Positive language; don't discuss students in front of them</td><td><input type="checkbox" name="au_ind11_not"></td><td><input type="checkbox" name="au_ind11_partial"></td><td><input type="checkbox" name="au_ind11_in"></td><td><input type="checkbox" name="au_ind11_unknown"></td></tr>
+                                    <tr><td>System for family communication</td><td><input type="checkbox" name="au_ind12_not"></td><td><input type="checkbox" name="au_ind12_partial"></td><td><input type="checkbox" name="au_ind12_in"></td><td><input type="checkbox" name="au_ind12_unknown"></td></tr>
+                                    <tr><td>Gen Ed/Special Ed collaboration</td><td><input type="checkbox" name="au_ind13_not"></td><td><input type="checkbox" name="au_ind13_partial"></td><td><input type="checkbox" name="au_ind13_in"></td><td><input type="checkbox" name="au_ind13_unknown"></td></tr>
+                                    <tr><td>Peer interaction opportunities</td><td><input type="checkbox" name="au_ind14_not"></td><td><input type="checkbox" name="au_ind14_partial"></td><td><input type="checkbox" name="au_ind14_in"></td><td><input type="checkbox" name="au_ind14_unknown"></td></tr>
+                                    <tr><td>Paraeducator instruction/supervision</td><td><input type="checkbox" name="au_ind15_not"></td><td><input type="checkbox" name="au_ind15_partial"></td><td><input type="checkbox" name="au_ind15_in"></td><td><input type="checkbox" name="au_ind15_unknown"></td></tr>
+                                    <tr><td>IEP addresses autism-specific needs</td><td><input type="checkbox" name="au_ind16_not"></td><td><input type="checkbox" name="au_ind16_partial"></td><td><input type="checkbox" name="au_ind16_in"></td><td><input type="checkbox" name="au_ind16_unknown"></td></tr>
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 10px;">
+                                <label for="auNotes" style="display: block; margin-bottom: 4px; font-size: 11px; font-weight: bold;">Notes:</label>
+                                <textarea id="auNotes" class="universals-notes"></textarea>
+                            </div>
+                            <button type="button" class="universals-submit" id="auSubmit">Save AU Universals</button>
+                            <div class="universals-status" id="auStatus"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- SEB Universals -->
+                    <div class="universals-container">
+                        <div class="universals-header" id="sebHeader">
+                            <span>SEB Universals</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="universals-content collapsed" id="sebContent">
+                            <div style="margin-bottom: 10px;">
+                                <label for="sebTeacher" style="display: block; margin-bottom: 4px; font-size: 12px; font-weight: bold;">Teacher:</label>
+                                <select id="sebTeacher" style="width: 100%; padding: 6px; border: 2px solid black; border-radius: 4px; font-size: 12px; font-family: 'McLaren', cursive;">
+                                    <option value="">Select Teacher...</option>
+                                    <option value="Abigail Schueler">Abigail Schueler</option>
+                                    <option value="Alexus Blount">Alexus Blount</option>
+                                    <option value="Amanda Smith">Amanda Smith</option>
+                                    <option value="Amora Peay">Amora Peay</option>
+                                    <option value="Anitra Mathis">Anitra Mathis</option>
+                                    <option value="Anthony Klos">Anthony Klos</option>
+                                    <option value="Ashleigh Walker">Ashleigh Walker</option>
+                                    <option value="Ashlyn Mueller">Ashlyn Mueller</option>
+                                    <option value="Becky Hosack">Becky Hosack</option>
+                                    <option value="Cheryl Jackson">Cheryl Jackson</option>
+                                    <option value="Cieria Nunley">Cieria Nunley</option>
+                                    <option value="Daniel Aubuchon">Daniel Aubuchon</option>
+                                    <option value="Danielle Castelli">Danielle Castelli</option>
+                                    <option value="Deborah Dethardt">Deborah Dethardt</option>
+                                    <option value="Diana Gomez">Diana Gomez</option>
+                                    <option value="Donna Campbell">Donna Campbell</option>
+                                    <option value="Dorrianne Forte">Dorrianne Forte</option>
+                                    <option value="Earnest Howard">Earnest Howard</option>
+                                    <option value="Elizabeth Lathangue">Elizabeth Lathangue</option>
+                                    <option value="Emily Seithel">Emily Seithel</option>
+                                    <option value="Erin Spoon">Erin Spoon</option>
+                                    <option value="Gwendolyn Mcfoulon">Gwendolyn Mcfoulon</option>
+                                    <option value="Hannah Eickmeyer">Hannah Eickmeyer</option>
+                                    <option value="Heather Cunningham">Heather Cunningham</option>
+                                    <option value="Hope Curtis">Hope Curtis</option>
+                                    <option value="Jalana Maltimore">Jalana Maltimore</option>
+                                    <option value="Jamie Geeding">Jamie Geeding</option>
+                                    <option value="Jamie Thomas">Jamie Thomas</option>
+                                    <option value="Janel Rhoda">Janel Rhoda</option>
+                                    <option value="Jenn Nugent">Jenn Nugent</option>
+                                    <option value="Jennifer Young">Jennifer Young</option>
+                                    <option value="Jessica Trankle">Jessica Trankle</option>
+                                    <option value="Kara Simmons">Kara Simmons</option>
+                                    <option value="Karen Boyle">Karen Boyle</option>
+                                    <option value="Karen Velasquez">Karen Velasquez</option>
+                                    <option value="Kate Becker">Kate Becker</option>
+                                    <option value="Katie Ferrara">Katie Ferrara</option>
+                                    <option value="Katie Newton">Katie Newton</option>
+                                    <option value="Kelsey Mantia">Kelsey Mantia</option>
+                                    <option value="Kenya Henderson">Kenya Henderson</option>
+                                    <option value="Kristy Moore">Kristy Moore</option>
+                                    <option value="Krystal Keyes">Krystal Keyes</option>
+                                    <option value="Kylee Hopkins">Kylee Hopkins</option>
+                                    <option value="Lisa Johnson">Lisa Johnson</option>
+                                    <option value="Mallory Hurt">Mallory Hurt</option>
+                                    <option value="Marlowe Hanis">Marlowe Hanis</option>
+                                    <option value="Mary Giammarco">Mary Giammarco</option>
+                                    <option value="Megan Scheidker">Megan Scheidker</option>
+                                    <option value="Melda Walker">Melda Walker</option>
+                                    <option value="Melissa Hearn">Melissa Hearn</option>
+                                    <option value="Merry Joy Tek-ing">Merry Joy Tek-ing</option>
+                                    <option value="Michael Harris">Michael Harris</option>
+                                    <option value="Molly Gibbs">Molly Gibbs</option>
+                                    <option value="Molly Muncy">Molly Muncy</option>
+                                    <option value="Neisha Manning">Neisha Manning</option>
+                                    <option value="Niesha Frost">Niesha Frost</option>
+                                    <option value="Paige Stahlman">Paige Stahlman</option>
+                                    <option value="Raven Whalen">Raven Whalen</option>
+                                    <option value="Rebecca Efken">Rebecca Efken</option>
+                                    <option value="Regina Salmon">Regina Salmon</option>
+                                    <option value="Rosalie Morales">Rosalie Morales</option>
+                                    <option value="Samantha Riggs">Samantha Riggs</option>
+                                    <option value="Sarah Hall">Sarah Hall</option>
+                                    <option value="Sarah Mattingly">Sarah Mattingly</option>
+                                    <option value="Shannan Kimbrough">Shannan Kimbrough</option>
+                                    <option value="Shera Montipolca">Shera Montipolca</option>
+                                    <option value="Stacie Grant">Stacie Grant</option>
+                                    <option value="Stephanie Evans">Stephanie Evans</option>
+                                    <option value="Susannah Leonard">Susannah Leonard</option>
+                                    <option value="Taylor Doyle">Taylor Doyle</option>
+                                    <option value="Tina Moore">Tina Moore</option>
+                                    <option value="Tina Siemsen">Tina Siemsen</option>
+                                    <option value="Tocarra Wilson">Tocarra Wilson</option>
+                                    <option value="Trina Mitchell">Trina Mitchell</option>
+                                    <option value="Vicki Dunn">Vicki Dunn</option>
+                                    <option value="Victoria Sievers">Victoria Sievers</option>
+                                    <option value="General Educator">General Educator</option>
+                                </select>
+                            </div>
+                            <table class="universals-table">
+                                <thead>
+                                    <tr>
+                                        <th>Indicator</th>
+                                        <th>Not</th>
+                                        <th>Partial</th>
+                                        <th>In Place</th>
+                                        <th>Unknown</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="domain-header-universals"><td colspan="5">Environment & Structure</td></tr>
+                                    <tr><td>Classroom organized/visually calm</td><td><input type="checkbox" name="seb_ind1_not"></td><td><input type="checkbox" name="seb_ind1_partial"></td><td><input type="checkbox" name="seb_ind1_in"></td><td><input type="checkbox" name="seb_ind1_unknown"></td></tr>
+                                    <tr><td>Daily schedule posted/followed</td><td><input type="checkbox" name="seb_ind2_not"></td><td><input type="checkbox" name="seb_ind2_partial"></td><td><input type="checkbox" name="seb_ind2_in"></td><td><input type="checkbox" name="seb_ind2_unknown"></td></tr>
+                                    <tr><td>Expectations/visuals posted</td><td><input type="checkbox" name="seb_ind3_not"></td><td><input type="checkbox" name="seb_ind3_partial"></td><td><input type="checkbox" name="seb_ind3_in"></td><td><input type="checkbox" name="seb_ind3_unknown"></td></tr>
+                                    <tr><td>Calm/regulation space available</td><td><input type="checkbox" name="seb_ind4_not"></td><td><input type="checkbox" name="seb_ind4_partial"></td><td><input type="checkbox" name="seb_ind4_in"></td><td><input type="checkbox" name="seb_ind4_unknown"></td></tr>
+                                    <tr class="domain-header-universals"><td colspan="5">Relationships & Belonging</td></tr>
+                                    <tr><td>Daily student check-ins</td><td><input type="checkbox" name="seb_ind5_not"></td><td><input type="checkbox" name="seb_ind5_partial"></td><td><input type="checkbox" name="seb_ind5_in"></td><td><input type="checkbox" name="seb_ind5_unknown"></td></tr>
+                                    <tr><td>Community-building regularly</td><td><input type="checkbox" name="seb_ind6_not"></td><td><input type="checkbox" name="seb_ind6_partial"></td><td><input type="checkbox" name="seb_ind6_in"></td><td><input type="checkbox" name="seb_ind6_unknown"></td></tr>
+                                    <tr><td>Names/pronouns respected</td><td><input type="checkbox" name="seb_ind7_not"></td><td><input type="checkbox" name="seb_ind7_partial"></td><td><input type="checkbox" name="seb_ind7_in"></td><td><input type="checkbox" name="seb_ind7_unknown"></td></tr>
+                                    <tr><td>Cultural responsiveness evident</td><td><input type="checkbox" name="seb_ind8_not"></td><td><input type="checkbox" name="seb_ind8_partial"></td><td><input type="checkbox" name="seb_ind8_in"></td><td><input type="checkbox" name="seb_ind8_unknown"></td></tr>
+                                    <tr class="domain-header-universals"><td colspan="5">Expectations & Routines</td></tr>
+                                    <tr><td>Expectations clear/posted/taught</td><td><input type="checkbox" name="seb_ind9_not"></td><td><input type="checkbox" name="seb_ind9_partial"></td><td><input type="checkbox" name="seb_ind9_in"></td><td><input type="checkbox" name="seb_ind9_unknown"></td></tr>
+                                    <tr><td>Routines taught/reinforced</td><td><input type="checkbox" name="seb_ind10_not"></td><td><input type="checkbox" name="seb_ind10_partial"></td><td><input type="checkbox" name="seb_ind10_in"></td><td><input type="checkbox" name="seb_ind10_unknown"></td></tr>
+                                    <tr><td>Positive behavior reinforcement</td><td><input type="checkbox" name="seb_ind11_not"></td><td><input type="checkbox" name="seb_ind11_partial"></td><td><input type="checkbox" name="seb_ind11_in"></td><td><input type="checkbox" name="seb_ind11_unknown"></td></tr>
+                                    <tr><td>Non-punitive response</td><td><input type="checkbox" name="seb_ind12_not"></td><td><input type="checkbox" name="seb_ind12_partial"></td><td><input type="checkbox" name="seb_ind12_in"></td><td><input type="checkbox" name="seb_ind12_unknown"></td></tr>
+                                    <tr><td>Smooth transitions</td><td><input type="checkbox" name="seb_ind13_not"></td><td><input type="checkbox" name="seb_ind13_partial"></td><td><input type="checkbox" name="seb_ind13_in"></td><td><input type="checkbox" name="seb_ind13_unknown"></td></tr>
+                                    <tr class="domain-header-universals"><td colspan="5">Instruction & Engagement</td></tr>
+                                    <tr><td>Differentiated instruction</td><td><input type="checkbox" name="seb_ind14_not"></td><td><input type="checkbox" name="seb_ind14_partial"></td><td><input type="checkbox" name="seb_ind14_in"></td><td><input type="checkbox" name="seb_ind14_unknown"></td></tr>
+                                    <tr><td>Student choice/voice/movement</td><td><input type="checkbox" name="seb_ind15_not"></td><td><input type="checkbox" name="seb_ind15_partial"></td><td><input type="checkbox" name="seb_ind15_in"></td><td><input type="checkbox" name="seb_ind15_unknown"></td></tr>
+                                    <tr><td>Culturally responsive materials</td><td><input type="checkbox" name="seb_ind16_not"></td><td><input type="checkbox" name="seb_ind16_partial"></td><td><input type="checkbox" name="seb_ind16_in"></td><td><input type="checkbox" name="seb_ind16_unknown"></td></tr>
+                                    <tr><td>Lessons chunked/paced</td><td><input type="checkbox" name="seb_ind17_not"></td><td><input type="checkbox" name="seb_ind17_partial"></td><td><input type="checkbox" name="seb_ind17_in"></td><td><input type="checkbox" name="seb_ind17_unknown"></td></tr>
+                                    <tr class="domain-header-universals"><td colspan="5">Emotional & Regulation Supports</td></tr>
+                                    <tr><td>Emotion check-ins routine</td><td><input type="checkbox" name="seb_ind18_not"></td><td><input type="checkbox" name="seb_ind18_partial"></td><td><input type="checkbox" name="seb_ind18_in"></td><td><input type="checkbox" name="seb_ind18_unknown"></td></tr>
+                                    <tr><td>Co-regulation modeled</td><td><input type="checkbox" name="seb_ind19_not"></td><td><input type="checkbox" name="seb_ind19_partial"></td><td><input type="checkbox" name="seb_ind19_in"></td><td><input type="checkbox" name="seb_ind19_unknown"></td></tr>
+                                    <tr><td>Regulation tools taught</td><td><input type="checkbox" name="seb_ind20_not"></td><td><input type="checkbox" name="seb_ind20_partial"></td><td><input type="checkbox" name="seb_ind20_in"></td><td><input type="checkbox" name="seb_ind20_unknown"></td></tr>
+                                    <tr><td>Empathetic dysregulation response</td><td><input type="checkbox" name="seb_ind21_not"></td><td><input type="checkbox" name="seb_ind21_partial"></td><td><input type="checkbox" name="seb_ind21_in"></td><td><input type="checkbox" name="seb_ind21_unknown"></td></tr>
+                                    <tr><td>Restorative practices</td><td><input type="checkbox" name="seb_ind22_not"></td><td><input type="checkbox" name="seb_ind22_partial"></td><td><input type="checkbox" name="seb_ind22_in"></td><td><input type="checkbox" name="seb_ind22_unknown"></td></tr>
+                                    <tr class="domain-header-universals"><td colspan="5">Communication & Collaboration</td></tr>
+                                    <tr><td>Consistent family communication</td><td><input type="checkbox" name="seb_ind23_not"></td><td><input type="checkbox" name="seb_ind23_partial"></td><td><input type="checkbox" name="seb_ind23_in"></td><td><input type="checkbox" name="seb_ind23_unknown"></td></tr>
+                                    <tr><td>Support staff collaboration</td><td><input type="checkbox" name="seb_ind24_not"></td><td><input type="checkbox" name="seb_ind24_partial"></td><td><input type="checkbox" name="seb_ind24_in"></td><td><input type="checkbox" name="seb_ind24_unknown"></td></tr>
+                                    <tr><td>Student input in decisions</td><td><input type="checkbox" name="seb_ind25_not"></td><td><input type="checkbox" name="seb_ind25_partial"></td><td><input type="checkbox" name="seb_ind25_in"></td><td><input type="checkbox" name="seb_ind25_unknown"></td></tr>
+                                    <tr><td>Data-driven adjustments</td><td><input type="checkbox" name="seb_ind26_not"></td><td><input type="checkbox" name="seb_ind26_partial"></td><td><input type="checkbox" name="seb_ind26_in"></td><td><input type="checkbox" name="seb_ind26_unknown"></td></tr>
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 10px;">
+                                <label for="sebNotes" style="display: block; margin-bottom: 4px; font-size: 11px; font-weight: bold;">Notes:</label>
+                                <textarea id="sebNotes" class="universals-notes"></textarea>
+                            </div>
+                            <button type="button" class="universals-submit" id="sebSubmit">Save SEB Universals</button>
+                            <div class="universals-status" id="sebStatus"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-submit" id="saveButton">
+                        <i class="fas fa-save"></i> Save Observation
+                    </button>
+                    <button type="button" class="btn btn-pdf" id="createPdfButton">
+                        <i class="fas fa-file-pdf"></i> Create PDF Report
+                    </button>
+                </div>
+                
+                <div class="status-message" id="statusMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Set today's date
+        document.getElementById('observationDate').valueAsDate = new Date();
+        
+        // Tally tracking object
+        const tallies = {};
+        
+        // Initialize tally buttons
+        document.querySelectorAll('.tally-button').forEach(button => {
+            const type = button.dataset.type;
+            tallies[type] = 0;
+            
+            button.addEventListener('click', function() {
+                tallies[type]++;
+                this.querySelector('.tally-count').textContent = tallies[type];
+            });
+        });
+        
+        // Positive/Corrective Ratio Buttons
+        let positiveCount = 0;
+        let correctiveCount = 0;
+        
+        function updateRatioDisplay() {
+            const ratioDisplay = document.getElementById('ratioDisplay');
+            if (correctiveCount === 0) {
+                if (positiveCount === 0) {
+                    ratioDisplay.textContent = '0:0';
+                } else {
+                    ratioDisplay.textContent = positiveCount + ':0';
+                }
+            } else {
+                const ratio = (positiveCount / correctiveCount).toFixed(1);
+                ratioDisplay.textContent = ratio + ':1';
+            }
+        }
+        
+        document.getElementById('positiveRatioBtn').addEventListener('click', function() {
+            positiveCount++;
+            document.getElementById('positiveRatioCount').textContent = positiveCount;
+            updateRatioDisplay();
+        });
+        
+        document.getElementById('correctiveRatioBtn').addEventListener('click', function() {
+            correctiveCount++;
+            document.getElementById('correctiveRatioCount').textContent = correctiveCount;
+            updateRatioDisplay();
+        });
+        
+        // Form submission
+        document.getElementById('observationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const saveButton = document.getElementById('saveButton');
+            const statusMessage = document.getElementById('statusMessage');
+            const createPdfButton = document.getElementById('createPdfButton');
+            
+            saveButton.disabled = true;
+            statusMessage.textContent = 'Saving observation data...';
+            statusMessage.className = 'status-message loading';
+            
+            const formData = {
+                date: document.getElementById('observationDate').value,
+                studentName: document.getElementById('studentName').value,
+                duration: document.getElementById('duration').value,
+                tallies: tallies,
+                positiveRatioCount: positiveCount,
+                correctiveRatioCount: correctiveCount,
+                otherBehaviorDetails: document.getElementById('otherBehaviorDetails').value,
+                otherFunctionDetails: document.getElementById('otherFunctionDetails').value,
+                otherResponseDetails: document.getElementById('otherResponseDetails').value,
+                iepAccommodations: document.getElementById('iepAccommodations').checked,
+                bipFidelity: document.getElementById('bipFidelity').checked,
+                universalSupports: document.getElementById('universalSupports').checked,
+                notes: document.getElementById('notes').value
+            };
+            
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    saveButton.disabled = false;
+                    statusMessage.textContent = '✓ Observation saved successfully!';
+                    statusMessage.className = 'status-message success';
+                })
+                .withFailureHandler(function(error) {
+                    saveButton.disabled = false;
+                    statusMessage.textContent = '✗ Error saving observation: ' + error.message;
+                    statusMessage.className = 'status-message error';
+                })
+                .saveObservation(formData);
+        });
+        
+        // Create PDF button
+        document.getElementById('createPdfButton').addEventListener('click', function() {
+            const statusMessage = document.getElementById('statusMessage');
+            const createPdfButton = document.getElementById('createPdfButton');
+            
+            createPdfButton.disabled = true;
+            statusMessage.textContent = 'Creating PDF report...';
+            statusMessage.className = 'status-message loading';
+            
+            const formData = {
+                date: document.getElementById('observationDate').value,
+                studentName: document.getElementById('studentName').value,
+                duration: document.getElementById('duration').value,
+                tallies: tallies,
+                positiveRatioCount: positiveCount,
+                correctiveRatioCount: correctiveCount,
+                otherBehaviorDetails: document.getElementById('otherBehaviorDetails').value,
+                otherFunctionDetails: document.getElementById('otherFunctionDetails').value,
+                otherResponseDetails: document.getElementById('otherResponseDetails').value,
+                iepAccommodations: document.getElementById('iepAccommodations').checked,
+                bipFidelity: document.getElementById('bipFidelity').checked,
+                universalSupports: document.getElementById('universalSupports').checked,
+                notes: document.getElementById('notes').value
+            };
+            
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    createPdfButton.disabled = false;
+                    statusMessage.textContent = '✓ PDF created successfully in My Drive!';
+                    statusMessage.className = 'status-message success';
+                })
+                .withFailureHandler(function(error) {
+                    createPdfButton.disabled = false;
+                    statusMessage.textContent = '✗ Error creating PDF: ' + error.message;
+                    statusMessage.className = 'status-message error';
+                })
+                .createPdfReport(formData);
+        });
+        
+        // Universals Forms - Collapsible Functionality
+        document.getElementById('auHeader').addEventListener('click', function() {
+            const content = document.getElementById('auContent');
+            content.classList.toggle('collapsed');
+            this.classList.toggle('collapsed');
+        });
+        
+        document.getElementById('sebHeader').addEventListener('click', function() {
+            const content = document.getElementById('sebContent');
+            content.classList.toggle('collapsed');
+            this.classList.toggle('collapsed');
+        });
+        
+        // AU Universals Submission
+        document.getElementById('auSubmit').addEventListener('click', function() {
+            const submitButton = this;
+            const statusMessage = document.getElementById('auStatus');
+            
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            statusMessage.style.display = 'none';
+            
+            const data = {
+                date: document.getElementById('observationDate').value,
+                studentName: document.getElementById('studentName').value,
+                teacher: document.getElementById('auTeacher').value,
+                notes: document.getElementById('auNotes').value
+            };
+            
+            // Collect all checkbox states
+            for (let i = 1; i <= 16; i++) {
+                data['ind' + i + '_not'] = document.querySelector('[name="au_ind' + i + '_not"]').checked;
+                data['ind' + i + '_partial'] = document.querySelector('[name="au_ind' + i + '_partial"]').checked;
+                data['ind' + i + '_in'] = document.querySelector('[name="au_ind' + i + '_in"]').checked;
+                data['ind' + i + '_unknown'] = document.querySelector('[name="au_ind' + i + '_unknown"]').checked;
+            }
+            
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Save AU Universals';
+                    if (response && response.success) {
+                        statusMessage.textContent = '✓ AU Universals saved!';
+                        statusMessage.className = 'universals-status success';
+                        // Reset form
+                        document.getElementById('auTeacher').value = '';
+                        document.getElementById('auNotes').value = '';
+                        document.querySelectorAll('[name^="au_ind"]').forEach(cb => cb.checked = false);
+                    } else {
+                        statusMessage.textContent = '✗ Error: ' + (response.message || 'Unknown error');
+                        statusMessage.className = 'universals-status error';
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Save AU Universals';
+                    statusMessage.textContent = '✗ Error: ' + error.message;
+                    statusMessage.className = 'universals-status error';
+                })
+                .submitAUUniversals(data);
+        });
+        
+        // SEB Universals Submission
+        document.getElementById('sebSubmit').addEventListener('click', function() {
+            const submitButton = this;
+            const statusMessage = document.getElementById('sebStatus');
+            
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            statusMessage.style.display = 'none';
+            
+            const data = {
+                date: document.getElementById('observationDate').value,
+                studentName: document.getElementById('studentName').value,
+                teacher: document.getElementById('sebTeacher').value,
+                notes: document.getElementById('sebNotes').value
+            };
+            
+            // Collect all checkbox states
+            for (let i = 1; i <= 26; i++) {
+                data['ind' + i + '_not'] = document.querySelector('[name="seb_ind' + i + '_not"]').checked;
+                data['ind' + i + '_partial'] = document.querySelector('[name="seb_ind' + i + '_partial"]').checked;
+                data['ind' + i + '_in'] = document.querySelector('[name="seb_ind' + i + '_in"]').checked;
+                data['ind' + i + '_unknown'] = document.querySelector('[name="seb_ind' + i + '_unknown"]').checked;
+            }
+            
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Save SEB Universals';
+                    if (response && response.success) {
+                        statusMessage.textContent = '✓ SEB Universals saved!';
+                        statusMessage.className = 'universals-status success';
+                        // Reset form
+                        document.getElementById('sebTeacher').value = '';
+                        document.getElementById('sebNotes').value = '';
+                        document.querySelectorAll('[name^="seb_ind"]').forEach(cb => cb.checked = false);
+                    } else {
+                        statusMessage.textContent = '✗ Error: ' + (response.message || 'Unknown error');
+                        statusMessage.className = 'universals-status error';
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Save SEB Universals';
+                    statusMessage.textContent = '✗ Error: ' + error.message;
+                    statusMessage.className = 'universals-status error';
+                })
+                .submitSEBUniversals(data);
+        });
+    </script>
+</body>
+</html>
